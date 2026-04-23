@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - AKARI GROUP</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/about.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header>
+    <div class="logo">AKARI GROUP</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#contact">Contact</a>
+
+        <div class="dropdown">
+            <a href="#" class="dropbtn">Structure ▾</a>
+            <div class="dropdown-content">
+                <a href="ManagementStructure.html">Management Structure</a>
+                <a href="GroupStructure.html">Group Structure</a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+
+<!-- HERO -->
+<section class="about-hero">
+    <div class="about-hero-content">
+        <h1>About Our Company</h1>
+        <p>Building Prestige Through Excellence</p>
+    </div>
+</section>
+
+<!-- SLIDER -->
+<section class="about-slider-section">
+    <div class="slider-wrapper">
+
+        <button class="slide-btn prev">&#10094;</button>
+
+       <div class="slider">
+
+        <div class="slide">
+            <h2>Our Vision</h2>
+            <p>
+            To build a sustainable digital ecosystem that empowers businesses and communities to grow beyond boundaries.
+            </p>
+            <p>
+            We aim to create long-term value through innovation, collaboration, and structured digital expansion.
+            </p>
+        </div>
+
+        <div class="slide">
+            <h2>Our Mission</h2>
+            <p>
+            To develop and deliver diverse digital products that meet evolving market needs with quality and reliability.
+            </p>
+            <p>
+            We strengthen synergy across our businesses and communities under one unified strategic direction.
+            </p>
+        </div>
+
+        <div class="slide">
+            <h2>Our Focus</h2>
+            <p>
+            We focus on innovation, operational excellence, and scalable digital growth across all entities within AKARI GROUP.
+            </p>
+            <p>
+            Through disciplined management and collaborative networks, we ensure sustainable and measurable progress.
+            </p>
+        </div>
+
+    </div>
+
+
+        <button class="slide-btn next">&#10095;</button>
+
+    </div>
+</section>
+
+<footer>
+    © 2026 AKARI GROUP. All Rights Reserved.
+</footer>
+
+<!-- SCRIPT FIXED VERSION -->
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+    const slider = document.querySelector(".slider");
+    const slides = document.querySelectorAll(".slide");
+    const nextBtn = document.querySelector(".next");
+    const prevBtn = document.querySelector(".prev");
+
+    let currentIndex = 0;
+    const totalSlides = slides.length;
+
+    function updateSlider() {
+        slider.style.transform = `translateX(-${currentIndex * 100}%)`;
+    }
+
+    nextBtn.addEventListener("click", function(e){
+        e.preventDefault();
+        currentIndex++;
+        if(currentIndex >= totalSlides){
+            currentIndex = 0;
+        }
+        updateSlider();
+    });
+
+    prevBtn.addEventListener("click", function(e){
+        e.preventDefault();
+        currentIndex--;
+        if(currentIndex < 0){
+            currentIndex = totalSlides - 1;
+        }
+        updateSlider();
+    });
+
+});
+</script>
+
+</body>
+</html>
